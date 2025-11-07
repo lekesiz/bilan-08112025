@@ -106,3 +106,32 @@
 - [x] Template PDF pour plan d'action
 - [x] Mise en page professionnelle conforme Qualiopi
 - [x] Téléchargement des PDF générés
+
+
+## Améliorations Phase 3
+
+### Interface de Messagerie Complète
+- [x] Composant ChatBox avec liste des conversations
+- [x] Affichage des messages en temps réel
+- [x] Indicateurs de frappe en cours
+- [x] Indicateurs de présence en ligne
+- [x] Historique des conversations
+- [x] Notifications de nouveaux messages
+- [x] Interface responsive pour mobile
+
+### Dashboard Consultant
+- [x] Page dashboard consultant dédiée
+- [x] Liste des bilans en cours
+- [x] Vue d'ensemble des bénéficiaires
+- [x] Calendrier des séances à venir
+- [x] Statistiques personnelles (bilans terminés, heures réalisées)
+- [x] Accès rapide aux outils d'analyse IA
+- [x] Navigation optimisée pour consultants
+
+### Intégration API France Travail
+- [x] Module d'authentification OAuth 2.0 France Travail
+- [x] Endpoint pour rechercher des offres d'emploi
+- [x] Endpoint pour accéder au référentiel ROME 4.0
+- [x] Enrichissement des recommandations avec données marché
+- [x] Cache des données France Travail (via token expiration)
+- [ ] Gestion avancée des quotas API

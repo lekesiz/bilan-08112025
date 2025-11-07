@@ -8,6 +8,7 @@ import * as db from "./db";
 import * as gemini from "./gemini";
 import * as pdfGen from "./pdfGenerator";
 import { storagePut } from "./storage";
+import { franceTravailAPI } from "./franceTravailApi";
 
 // Middleware pour vérifier le rôle
 const consultantProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -719,6 +720,97 @@ export const appRouter = router({
     list: publicProcedure.query(async () => {
       return await db.getAllConsultants();
     }),
+  }),
+
+  // ============ FRANCE TRAVAIL API ============
+  franceTravail: router({
+    // Vérifier si l'API est configurée
+    isConfigured: publicProcedure.query(() => {
+      return { configured: franceTravailAPI.isConfigured() };
+    }),
+
+    // Rechercher des offres d'emploi
+    rechercherOffres: protectedProcedure
+      .input(z.object({
+        motsCles: z.string().optional(),
+        codeROME: z.string().optional(),
+        commune: z.string().optional(),
+        distance: z.number().optional(),
+        typeContrat: z.string().optional(),
+        experience: z.enum(['1', '2', '3']).optional(),
+        qualification: z.enum(['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']).optional(),
+        tempsPlein: z.boolean().optional(),
+        range: z.string().optional(),
+      }))
+      .query(async ({ input }) => {
+        try {
+          return await franceTravailAPI.rechercherOffres(input);
+        } catch (error) {
+          throw new TRPCError({
+            code: 'INTERNAL_SERVER_ERROR',
+            message: error instanceof Error ? error.message : 'Erreur lors de la recherche d\'offres',
+          });
+        }
+      }),
+
+    // Récupérer les détails d'une offre
+    getOffreDetails: protectedProcedure
+      .input(z.object({ offreId: z.string() }))
+      .query(async ({ input }) => {
+        try {
+          return await franceTravailAPI.getOffreDetails(input.offreId);
+        } catch (error) {
+          throw new TRPCError({
+            code: 'INTERNAL_SERVER_ERROR',
+            message: error instanceof Error ? error.message : 'Erreur lors de la récupération de l\'offre',
+          });
+        }
+      }),
+
+    // Récupérer les infos d'un métier ROME
+    getMetierROME: protectedProcedure
+      .input(z.object({ codeROME: z.string() }))
+      .query(async ({ input }) => {
+        try {
+          return await franceTravailAPI.getMetierROME(input.codeROME);
+        } catch (error) {
+          throw new TRPCError({
+            code: 'INTERNAL_SERVER_ERROR',
+            message: error instanceof Error ? error.message : 'Erreur lors de la récupération du métier ROME',
+          });
+        }
+      }),
+
+    // Rechercher des métiers ROME par mots-clés
+    rechercherMetiersROME: protectedProcedure
+      .input(z.object({ motsCles: z.string() }))
+      .query(async ({ input }) => {
+        try {
+          return await franceTravailAPI.rechercherMetiersROME(input.motsCles);
+        } catch (error) {
+          throw new TRPCError({
+            code: 'INTERNAL_SERVER_ERROR',
+            message: error instanceof Error ? error.message : 'Erreur lors de la recherche de métiers ROME',
+          });
+        }
+      }),
+
+    // Enrichir les recommandations avec données marché
+    enrichirRecommandations: protectedProcedure
+      .input(z.object({
+        codeROME: z.string(),
+        commune: z.string().optional(),
+      }))
+      .query(async ({ input }) => {
+        try {
+          return await franceTravailAPI.enrichirRecommandations(input.codeROME, input.commune);
+        } catch (error) {
+          throw new TRPCError({
+            code: 'INTERNAL_SERVER_ERROR',
+            message: error instanceof Error ? error.message : 'Erreur lors de l\'enrichissement des recommandations',
+          });
+        }
+      }),
   }),
 });
 
