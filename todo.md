@@ -83,3 +83,26 @@
 - [ ] Documentation utilisateur
 - [ ] Guide consultant
 - [ ] Guide administrateur
+
+
+## Améliorations Phase 2
+
+### Intégration France Travail
+- [ ] Connexion à l'API France Travail (nécessite compte développeur)
+- [ ] Récupération des offres d'emploi en temps réel
+- [ ] Intégration du référentiel ROME
+- [ ] Enrichissement des recommandations avec données marché
+
+### Messagerie Temps Réel
+- [x] Configuration Socket.io serveur
+- [x] Configuration Socket.io client
+- [ ] Interface de chat en temps réel (hook useSocket créé)
+- [x] Notifications en temps réel
+- [x] Indicateurs de présence en ligne
+
+### Exports PDF Professionnels
+- [x] Configuration de la génération PDF
+- [x] Template PDF pour document de synthèse
+- [x] Template PDF pour plan d'action
+- [x] Mise en page professionnelle conforme Qualiopi
+- [x] Téléchargement des PDF générés

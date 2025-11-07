@@ -327,6 +327,13 @@ export async function getDocumentsByBilan(bilanId: number) {
   return db.select().from(documents).where(eq(documents.bilanId, bilanId)).orderBy(desc(documents.createdAt));
 }
 
+export async function updateDocument(id: number, data: Partial<InsertDocument>) {
+  const db = await getDb();
+  if (!db) return null;
+  await db.update(documents).set(data).where(eq(documents.id, id));
+  return true;
+}
+
 // ============ ANALYSES IA ============
 export async function createAnalyseIA(analyse: InsertAnalyseIA) {
   const db = await getDb();

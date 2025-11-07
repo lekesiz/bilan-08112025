@@ -6,6 +6,8 @@ import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { TRPCError } from "@trpc/server";
 import * as db from "./db";
 import * as gemini from "./gemini";
+import * as pdfGen from "./pdfGenerator";
+import { storagePut } from "./storage";
 
 // Middleware pour vérifier le rôle
 const consultantProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -572,6 +574,100 @@ export const appRouter = router({
         });
 
         return { docId, contenu };
+      }),
+
+    genererPDFSynthese: protectedProcedure
+      .input(z.object({ bilanId: z.number() }))
+      .mutation(async ({ input }) => {
+        // Récupérer le bilan et les données
+        const bilan = await db.getBilanById(input.bilanId);
+        if (!bilan) {
+          throw new TRPCError({ code: 'NOT_FOUND' });
+        }
+
+        const beneficiaire = await db.getUserById(bilan.beneficiaireId);
+        const consultant = bilan.consultantId ? await db.getUserById(bilan.consultantId) : null;
+        
+        // Récupérer le document de synthèse existant
+        const documents = await db.getDocumentsByBilan(input.bilanId);
+        const syntheseDoc = documents.find(d => d.type === 'synthese');
+        
+        if (!syntheseDoc || !syntheseDoc.contenu) {
+          throw new TRPCError({ 
+            code: 'NOT_FOUND', 
+            message: 'Aucun document de synthèse trouvé. Générez d\'abord la synthèse.' 
+          });
+        }
+
+        // Générer le PDF
+        const pdfBytes = await pdfGen.generateBilanSynthesePDF({
+          beneficiaireName: beneficiaire?.name || 'Bénéficiaire',
+          consultantName: consultant?.name || 'Consultant',
+          bilanTitle: bilan.titre,
+          dateDebut: bilan.dateDebut || new Date(),
+          dateFin: bilan.dateFin || undefined,
+          synthese: syntheseDoc.contenu,
+        });
+
+        // Uploader le PDF vers S3
+        const fileName = `synthese-${input.bilanId}-${Date.now()}.pdf`;
+        const { url } = await storagePut(
+          `bilans/${input.bilanId}/${fileName}`,
+          Buffer.from(pdfBytes),
+          'application/pdf'
+        );
+
+        // Mettre à jour le document avec l'URL du PDF
+        await db.updateDocument(syntheseDoc.id, { url });
+
+        return { url, fileName };
+      }),
+
+    genererPDFPlanAction: protectedProcedure
+      .input(z.object({ 
+        bilanId: z.number(),
+        objectifs: z.array(z.string()),
+        actions: z.array(z.object({
+          titre: z.string(),
+          description: z.string(),
+          echeance: z.string().optional(),
+          priorite: z.enum(['haute', 'moyenne', 'basse']),
+        })),
+      }))
+      .mutation(async ({ input }) => {
+        const bilan = await db.getBilanById(input.bilanId);
+        if (!bilan) {
+          throw new TRPCError({ code: 'NOT_FOUND' });
+        }
+
+        const beneficiaire = await db.getUserById(bilan.beneficiaireId);
+
+        // Générer le PDF
+        const pdfBytes = await pdfGen.generatePlanActionPDF({
+          beneficiaireName: beneficiaire?.name || 'Bénéficiaire',
+          bilanTitle: bilan.titre,
+          objectifs: input.objectifs,
+          actions: input.actions,
+        });
+
+        // Uploader le PDF vers S3
+        const fileName = `plan-action-${input.bilanId}-${Date.now()}.pdf`;
+        const { url } = await storagePut(
+          `bilans/${input.bilanId}/${fileName}`,
+          Buffer.from(pdfBytes),
+          'application/pdf'
+        );
+
+        // Sauvegarder le document
+        const docId = await db.createDocument({
+          bilanId: input.bilanId,
+          type: 'plan_action',
+          titre: 'Plan d\'action personnalisé',
+          url,
+          genereParIA: false,
+        });
+
+        return { docId, url, fileName };
       }),
   }),
 
