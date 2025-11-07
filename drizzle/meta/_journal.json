@@ -15,6 +15,13 @@
       "when": 1762546119271,
       "tag": "0001_omniscient_cerise",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1762549728014,
+      "tag": "0002_lying_nebula",
+      "breakpoints": true
     }
   ]
 }

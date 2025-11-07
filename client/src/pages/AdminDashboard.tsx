@@ -49,6 +49,23 @@ export default function AdminDashboard() {
   const { data: stats, isLoading: statsLoading } = trpc.admin.stats.useQuery(undefined, { enabled: !!user });
   const { data: consultants } = trpc.admin.consultants.useQuery(undefined, { enabled: !!user });
   const { data: beneficiaires } = trpc.admin.beneficiaires.useQuery(undefined, { enabled: !!user });
+  
+  const exportBilans = trpc.exports.bilans.useMutation();
+  const exportUsers = trpc.exports.users.useMutation();
+  const exportStats = trpc.exports.statistics.useMutation();
+  const exportQualiopi = trpc.exports.qualiopiReport.useMutation();
+  const exportLogs = trpc.activityLogs.export.useMutation();
+  
+  const { data: activityLogs } = trpc.activityLogs.list.useQuery({ limit: 50 }, { enabled: !!user });
+  
+  const downloadExcel = (base64: string, filename: string) => {
+    const link = document.createElement('a');
+    link.href = `data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,${base64}`;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
 
   if (loading || statsLoading) {
     return (
@@ -433,21 +450,53 @@ export default function AdminDashboard() {
                   <CardDescription>Télécharger les données au format Excel</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <Button className="w-full justify-start" variant="outline">
+                  <Button 
+                    className="w-full justify-start" 
+                    variant="outline"
+                    disabled={exportBilans.isPending}
+                    onClick={async () => {
+                      const result = await exportBilans.mutateAsync();
+                      downloadExcel(result.data, result.filename);
+                    }}
+                  >
                     <Download className="w-4 h-4 mr-2" />
-                    Exporter tous les bilans
+                    {exportBilans.isPending ? 'Export en cours...' : 'Exporter tous les bilans'}
                   </Button>
-                  <Button className="w-full justify-start" variant="outline">
+                  <Button 
+                    className="w-full justify-start" 
+                    variant="outline"
+                    disabled={exportUsers.isPending}
+                    onClick={async () => {
+                      const result = await exportUsers.mutateAsync();
+                      downloadExcel(result.data, result.filename);
+                    }}
+                  >
                     <Download className="w-4 h-4 mr-2" />
-                    Exporter les utilisateurs
+                    {exportUsers.isPending ? 'Export en cours...' : 'Exporter les utilisateurs'}
                   </Button>
-                  <Button className="w-full justify-start" variant="outline">
+                  <Button 
+                    className="w-full justify-start" 
+                    variant="outline"
+                    disabled={exportStats.isPending}
+                    onClick={async () => {
+                      const result = await exportStats.mutateAsync();
+                      downloadExcel(result.data, result.filename);
+                    }}
+                  >
                     <Download className="w-4 h-4 mr-2" />
-                    Exporter les statistiques
+                    {exportStats.isPending ? 'Export en cours...' : 'Exporter les statistiques'}
                   </Button>
-                  <Button className="w-full justify-start" variant="outline">
+                  <Button 
+                    className="w-full justify-start" 
+                    variant="outline"
+                    disabled={exportLogs.isPending}
+                    onClick={async () => {
+                      const result = await exportLogs.mutateAsync();
+                      downloadExcel(result.data, result.filename);
+                    }}
+                  >
                     <Download className="w-4 h-4 mr-2" />
-                    Exporter les logs d'activité
+                    {exportLogs.isPending ? 'Export en cours...' : 'Exporter les logs d\'activité'}
                   </Button>
                 </CardContent>
               </Card>
@@ -458,21 +507,29 @@ export default function AdminDashboard() {
                   <CardDescription>Générer les rapports de conformité</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <Button className="w-full justify-start" variant="outline">
+                  <Button 
+                    className="w-full justify-start" 
+                    variant="outline"
+                    disabled={exportQualiopi.isPending}
+                    onClick={async () => {
+                      const result = await exportQualiopi.mutateAsync();
+                      downloadExcel(result.data, result.filename);
+                    }}
+                  >
                     <Download className="w-4 h-4 mr-2" />
-                    Rapport mensuel
+                    {exportQualiopi.isPending ? 'Génération en cours...' : 'Rapport complet Qualiopi'}
                   </Button>
-                  <Button className="w-full justify-start" variant="outline">
+                  <Button className="w-full justify-start" variant="outline" disabled>
                     <Download className="w-4 h-4 mr-2" />
-                    Rapport trimestriel
+                    Rapport mensuel (à venir)
                   </Button>
-                  <Button className="w-full justify-start" variant="outline">
+                  <Button className="w-full justify-start" variant="outline" disabled>
                     <Download className="w-4 h-4 mr-2" />
-                    Rapport annuel
+                    Rapport trimestriel (à venir)
                   </Button>
-                  <Button className="w-full justify-start" variant="outline">
+                  <Button className="w-full justify-start" variant="outline" disabled>
                     <Download className="w-4 h-4 mr-2" />
-                    Audit de conformité
+                    Audit de conformité (à venir)
                   </Button>
                 </CardContent>
               </Card>

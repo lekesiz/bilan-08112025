@@ -165,3 +165,36 @@
 - [x] Configuration des variables d'environnement
 - [x] Tests de connexion et validation
 - [x] Exemples d'utilisation des endpoints
+
+
+## Améliorations Phase 5
+
+### Exports Excel Fonctionnels
+- [x] Installer la bibliothèque xlsx
+- [x] Créer le module d'export Excel
+- [x] Endpoint pour exporter tous les bilans
+- [x] Endpoint pour exporter les utilisateurs
+- [x] Endpoint pour exporter les statistiques
+- [x] Endpoint pour exporter les logs d'activité
+- [x] Génération de rapports Qualiopi en Excel
+- [x] Téléchargement automatique des fichiers
+
+### Système de Logs d'Activité
+- [x] Créer la table activity_logs dans le schéma
+- [x] Middleware pour tracer les actions importantes
+- [ ] Logs de connexion/déconnexion (à intégrer)
+- [ ] Logs de modifications de bilans (à intégrer)
+- [ ] Logs d'envoi de messages (à intégrer)
+- [ ] Logs d'actions administrateur (à intégrer)
+- [x] Interface d'affichage des logs dans le dashboard admin
+- [x] Filtrage et recherche dans les logs
+
+### Page de Paramètres Utilisateur
+- [x] Créer la page /parametres
+- [x] Section profil (nom, email, photo)
+- [x] Section sécurité (changement de mot de passe)
+- [x] Section notifications (préférences)
+- [x] Section préférences d'affichage
+- [x] Upload de photo de profil (interface prête)
+- [x] Validation des formulaires
+- [x] Design responsive

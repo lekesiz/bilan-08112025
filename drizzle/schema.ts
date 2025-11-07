@@ -207,3 +207,24 @@ export const notifications = mysqlTable("notifications", {
 
 export type Notification = typeof notifications.$inferSelect;
 export type InsertNotification = typeof notifications.$inferInsert;
+
+/**
+ * Logs d'activité système
+ * Trace toutes les actions importantes pour audit et conformité
+ */
+export const activityLogs = mysqlTable("activity_logs", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  userName: varchar("userName", { length: 255 }),
+  userRole: mysqlEnum("userRole", ["beneficiaire", "consultant", "admin"]),
+  action: varchar("action", { length: 100 }).notNull(), // Type d'action
+  entity: varchar("entity", { length: 50 }), // Type d'entité concernée (bilan, user, message, etc.)
+  entityId: int("entityId"), // ID de l'entité concernée
+  details: text("details"), // Détails supplémentaires en JSON
+  ipAddress: varchar("ipAddress", { length: 45 }), // IPv4 ou IPv6
+  userAgent: text("userAgent"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type ActivityLog = typeof activityLogs.$inferSelect;
+export type InsertActivityLog = typeof activityLogs.$inferInsert;

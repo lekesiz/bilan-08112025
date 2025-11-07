@@ -11,6 +11,7 @@ import BilanDetail from "./pages/BilanDetail";
 import NouveauBilan from "./pages/NouveauBilan";
 import MessagesPage from "./pages/MessagesPage";
 import AdminDashboard from "./pages/AdminDashboard";
+import ParametresPage from "./pages/ParametresPage";
 
 function Router() {
   return (
@@ -22,6 +23,7 @@ function Router() {
       <Route path="/bilan/:id" component={BilanDetail} />
       <Route path="/nouveau-bilan" component={NouveauBilan} />
       <Route path="/messages" component={MessagesPage} />
+      <Route path="/parametres" component={ParametresPage} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>
