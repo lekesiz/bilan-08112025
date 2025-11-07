@@ -1,0 +1,85 @@
+# BilanCompetence.AI - TODO
+
+## Configuration et Infrastructure
+- [x] Configuration de la base de données (schéma complet)
+- [x] Intégration de l'API Google Gemini
+- [x] Configuration des variables d'environnement
+
+## Gestion des Utilisateurs et Authentification
+- [x] Système d'authentification multi-rôles (Bénéficiaire, Consultant, Administrateur)
+- [x] Profils utilisateurs personnalisés par rôle
+- [x] Gestion des permissions et accès
+
+## Module Bilan de Compétences
+- [x] Création et gestion des bilans (CRUD)
+- [x] Workflow en 3 phases (Préliminaire, Investigation, Conclusion)
+- [x] Suivi de l'avancement des bilans
+- [x] Attribution consultant-bénéficiaire
+
+## Module d'Évaluation des Compétences
+- [x] Auto-évaluation guidée pour bénéficiaires
+- [x] Évaluation par le consultant
+- [x] Extraction automatique des compétences (CV, expériences)
+- [x] Analyse des compétences transférables
+- [x] Scoring de compatibilité avec métiers cibles
+
+## Intelligence Artificielle (Google Gemini)
+- [x] Analyse des compétences avec IA
+- [x] Recommandations personnalisées de métiers
+- [x] Suggestions de formations adaptées
+- [x] Identification des écarts de compétences
+- [x] Génération assistée de documents de synthèse
+- [x] Analyse prédictive (probabilité de réussite)
+
+## Module Messagerie
+- [x] Messagerie interne consultant-bénéficiaire
+- [x] Notifications en temps réel
+- [x] Historique des conversations
+
+## Module Planning et Rendez-vous
+- [x] Calendrier des consultants
+- [x] Planification des séances
+- [x] Gestion des disponibilités
+- [ ] Rappels automatiques
+
+## Génération de Documents
+- [x] Document de synthèse PDF
+- [x] Plan d'action personnalisé
+- [x] Fiches métiers personnalisées
+- [ ] Exports conformes Qualiopi
+
+## Module Administrateur
+- [x] Tableau de bord statistiques
+- [x] Gestion des consultants
+- [x] Gestion des bénéficiaires
+- [ ] Suivi de la conformité Qualiopi
+- [x] Indicateurs de performance (KPIs)
+- [ ] Exports pour audits
+
+## Interface Utilisateur
+- [x] Page d'accueil (landing page)
+- [x] Dashboard bénéficiaire
+- [x] Dashboard consultant
+- [x] Dashboard administrateur
+- [x] Interface d'évaluation des compétences
+- [ ] Interface de messagerie
+- [ ] Interface de planning
+- [x] Visualisation de la progression
+- [x] Design responsive et accessible
+
+## Fonctionnalités Avancées
+- [ ] Système de recherche et filtres
+- [ ] Exports de données
+- [ ] Graphiques et visualisations
+- [ ] Mode sombre/clair
+
+## Tests et Qualité
+- [ ] Tests des procédures backend
+- [ ] Tests de l'interface utilisateur
+- [ ] Validation de l'intégration Gemini
+- [ ] Vérification de la sécurité
+
+## Documentation
+- [ ] Documentation utilisateur
+- [ ] Guide consultant
+- [ ] Guide administrateur

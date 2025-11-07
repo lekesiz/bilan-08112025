@@ -5,31 +5,29 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import BeneficiaireDashboard from "./pages/BeneficiaireDashboard";
+import BilanDetail from "./pages/BilanDetail";
+import NouveauBilan from "./pages/NouveauBilan";
 
 function Router() {
-  // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
+      <Route path="/" component={Home} />
+      <Route path="/beneficiaire/dashboard" component={BeneficiaireDashboard} />
+      <Route path="/consultant/dashboard" component={BeneficiaireDashboard} />
+      <Route path="/admin/dashboard" component={BeneficiaireDashboard} />
+      <Route path="/bilan/:id" component={BilanDetail} />
+      <Route path="/nouveau-bilan" component={NouveauBilan} />
+      <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>
   );
 }
 
-// NOTE: About Theme
-// - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
-//   to keep consistent foreground/background color across components
-// - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
-
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider
-        defaultTheme="light"
-        // switchable
-      >
+      <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <Toaster />
           <Router />
