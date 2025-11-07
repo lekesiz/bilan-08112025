@@ -9,6 +9,8 @@ import BeneficiaireDashboard from "./pages/BeneficiaireDashboard";
 import ConsultantDashboard from "./pages/ConsultantDashboard";
 import BilanDetail from "./pages/BilanDetail";
 import NouveauBilan from "./pages/NouveauBilan";
+import MessagesPage from "./pages/MessagesPage";
+import AdminDashboard from "./pages/AdminDashboard";
 
 function Router() {
   return (
@@ -16,9 +18,10 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/beneficiaire/dashboard" component={BeneficiaireDashboard} />
       <Route path="/consultant/dashboard" component={ConsultantDashboard} />
-      <Route path="/admin/dashboard" component={BeneficiaireDashboard} />
+      <Route path="/admin/dashboard" component={AdminDashboard} />
       <Route path="/bilan/:id" component={BilanDetail} />
       <Route path="/nouveau-bilan" component={NouveauBilan} />
+      <Route path="/messages" component={MessagesPage} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>

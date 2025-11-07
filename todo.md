@@ -135,3 +135,33 @@
 - [x] Enrichissement des recommandations avec données marché
 - [x] Cache des données France Travail (via token expiration)
 - [ ] Gestion avancée des quotas API
+
+
+## Améliorations Phase 4
+
+### Page de Messagerie Centralisée
+- [x] Créer la page /messages
+- [x] Liste de toutes les conversations
+- [x] Aperçu des derniers messages par conversation
+- [x] Compteur de messages non lus
+- [x] Recherche de conversations
+- [x] Filtrage par bilan ou par utilisateur
+- [x] Intégration du composant ChatBox
+- [x] Design responsive
+
+### Dashboard Administrateur Avancé
+- [x] Créer la page /admin/dashboard
+- [x] Graphiques de performance avec Chart.js
+- [x] Statistiques détaillées (bilans, utilisateurs, revenus)
+- [x] Gestion des utilisateurs (activation/désactivation)
+- [x] Exports Excel des statistiques (interface prête)
+- [x] Suivi de la conformité Qualiopi
+- [ ] Logs d'activité système (à implémenter)
+- [x] Gestion des rôles et permissions
+
+### Documentation API France Travail
+- [x] Guide d'activation étape par étape
+- [x] Captures d'écran du processus (instructions détaillées)
+- [x] Configuration des variables d'environnement
+- [x] Tests de connexion et validation
+- [x] Exemples d'utilisation des endpoints
