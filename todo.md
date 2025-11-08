@@ -260,3 +260,30 @@
 - [x] Documenter l'ajout des variables d'environnement
 - [x] Créer des exemples d'utilisation des endpoints
 - [x] Ajouter des captures d'écran du processus (instructions détaillées)
+
+
+## Améliorations Phase 8
+
+### Intégration UserAvatar dans toute l'interface
+- [x] Intégrer UserAvatar dans ChatBox.tsx pour afficher les photos des interlocuteurs
+- [ ] Intégrer UserAvatar dans ConsultantDashboard.tsx pour la liste des bénéficiaires
+- [ ] Intégrer UserAvatar dans AdminDashboard.tsx pour les listes d'utilisateurs
+- [ ] Intégrer UserAvatar dans MessagesPage.tsx pour les conversations
+- [ ] Tester l'affichage des avatars avec et sans photo
+
+### Page de Connexion Personnalisée
+- [x] Créer la page /login avec design personnalisé
+- [x] Ajouter le logo BilanCompetence.AI
+- [x] Créer un formulaire de connexion élégant
+- [x] Ajouter un lien vers l'authentification OAuth Manus
+- [x] Gérer la redirection après connexion réussie
+- [x] Design responsive pour mobile
+
+### Filtres et Recherche Avancée
+- [x] Ajouter des filtres dans BeneficiaireDashboard (statut, phase) - Composant BilanFilters créé
+- [x] Ajouter des filtres dans ConsultantDashboard (bénéficiaire, statut) - Composant BilanFilters créé
+- [ ] Ajouter des filtres dans AdminDashboard (rôle, statut, date)
+- [x] Créer une barre de recherche globale
+- [x] Implémenter la recherche par nom, email, titre de bilan
+- [ ] Ajouter la pagination pour les longues listes (à implémenter si nécessaire)
+- [ ] Sauvegarder les préférences de filtrage dans localStorage (à implémenter si nécessaire)

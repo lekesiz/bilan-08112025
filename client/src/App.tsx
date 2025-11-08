@@ -1,6 +1,7 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
+import LoginPage from "@/pages/LoginPage";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -16,8 +17,8 @@ import ParametresPage from "./pages/ParametresPage";
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/beneficiaire/dashboard" component={BeneficiaireDashboard} />
+      <Route path={"/"} component={Home} />
+      <Route path={"/login"} component={LoginPage} />     <Route path="/beneficiaire/dashboard" component={BeneficiaireDashboard} />
       <Route path="/consultant/dashboard" component={ConsultantDashboard} />
       <Route path="/admin/dashboard" component={AdminDashboard} />
       <Route path="/bilan/:id" component={BilanDetail} />

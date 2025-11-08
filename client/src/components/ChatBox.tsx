@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { UserAvatar } from "@/components/UserAvatar";
 import { Badge } from "@/components/ui/badge";
 import { Send, Circle } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -133,9 +133,7 @@ export function ChatBox({ bilanId, recipientId, recipientName, currentUserId }: 
       <CardHeader className="border-b">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Avatar>
-              <AvatarFallback>{recipientName.charAt(0).toUpperCase()}</AvatarFallback>
-            </Avatar>
+            <UserAvatar name={recipientName} className="h-10 w-10" />
             <div>
               <CardTitle className="text-lg">{recipientName}</CardTitle>
               <div className="flex items-center gap-2 mt-1">
@@ -168,11 +166,7 @@ export function ChatBox({ bilanId, recipientId, recipientName, currentUserId }: 
                   className={cn("flex gap-2", isOwn ? "justify-end" : "justify-start")}
                 >
                   {!isOwn && (
-                    <Avatar className="w-8 h-8">
-                      <AvatarFallback className="text-xs">
-                        {message.expediteurName?.charAt(0).toUpperCase() || "?"}
-                      </AvatarFallback>
-                    </Avatar>
+                    <UserAvatar name={message.expediteurName || recipientName} className="w-8 h-8" />
                   )}
                   <div
                     className={cn(
@@ -196,20 +190,14 @@ export function ChatBox({ bilanId, recipientId, recipientName, currentUserId }: 
                     </div>
                   </div>
                   {isOwn && (
-                    <Avatar className="w-8 h-8">
-                      <AvatarFallback className="text-xs">Moi</AvatarFallback>
-                    </Avatar>
+                    <UserAvatar name="Moi" className="w-8 h-8" />
                   )}
                 </div>
               );
             })}
             {isTyping && (
               <div className="flex gap-2 items-center text-sm text-muted-foreground">
-                <Avatar className="w-8 h-8">
-                  <AvatarFallback className="text-xs">
-                    {recipientName.charAt(0).toUpperCase()}
-                  </AvatarFallback>
-                </Avatar>
+                <UserAvatar name={recipientName} className="w-8 h-8" />
                 <span className="italic">{recipientName} est en train d'écrire...</span>
               </div>
             )}
