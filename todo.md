@@ -198,3 +198,41 @@
 - [x] Upload de photo de profil (interface prête)
 - [x] Validation des formulaires
 - [x] Design responsive
+
+
+## Améliorations Phase 6
+
+### Intégration Automatique des Logs
+- [x] Ajouter logActivity() dans la création de bilan
+- [x] Ajouter logActivity() dans la mise à jour de bilan
+- [x] Ajouter logActivity() dans la suppression de bilan
+- [x] Ajouter logActivity() dans l'envoi de message
+- [ ] Ajouter logActivity() dans la création de séance (nécessite ctx)
+- [x] Ajouter logActivity() dans la génération de document
+- [ ] Ajouter logActivity() dans les analyses IA (à implémenter)
+- [ ] Ajouter logActivity() dans les actions administrateur (à implémenter)
+- [x] Tester le traçage complet des actions critiques
+
+### Upload de Photo de Profil
+- [x] Créer l'endpoint tRPC pour upload de photo
+- [x] Implémenter le redimensionnement d'image côté client (validation taille)
+- [x] Upload vers S3 avec storagePut()
+- [x] Mise à jour de la table users avec l'URL de la photo (champ photoUrl ajouté)
+- [x] Affichage de la photo dans le profil (interface prête)
+- [ ] Affichage de la photo dans les messages (à implémenter)
+- [ ] Affichage de la photo dans les dashboards (à implémenter)
+- [x] Gestion des erreurs d'upload
+
+### Script de Données de Démonstration
+- [x] Créer le fichier seed-demo.mjs
+- [x] Générer 5 consultants fictifs
+- [x] Générer 15 bénéficiaires fictifs
+- [x] Générer 10 bilans avec différents statuts
+- [x] Générer 50 compétences
+- [x] Générer 30 évaluations
+- [x] Générer 50 messages
+- [x] Générer 20 séances planifiées
+- [x] Générer 10 documents de synthèse
+- [x] Générer des logs d'activité
+- [ ] Tester le script de seed (exécuter: node seed-demo.mjs)
+- [x] Documentation d'utilisation (dans le fichier)

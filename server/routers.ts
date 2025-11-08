@@ -58,6 +58,53 @@ export const appRouter = router({
         await db.updateUserProfile(ctx.user.id, input);
         return { success: true };
       }),
+    
+    uploadPhoto: protectedProcedure
+      .input(z.object({
+        photoBase64: z.string(),
+        mimeType: z.string(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        const { uploadProfilePhoto, validateImageMimeType, validateImageSize } = await import('./photoUpload');
+        
+        // Validation du type MIME
+        if (!validateImageMimeType(input.mimeType)) {
+          throw new TRPCError({ 
+            code: 'BAD_REQUEST', 
+            message: 'Type de fichier non autorisé. Formats acceptés : JPEG, PNG, GIF, WebP' 
+          });
+        }
+        
+        // Validation de la taille
+        if (!validateImageSize(input.photoBase64)) {
+          throw new TRPCError({ 
+            code: 'BAD_REQUEST', 
+            message: 'Fichier trop volumineux. Taille maximale : 2MB' 
+          });
+        }
+        
+        // Upload vers S3
+        const photoUrl = await uploadProfilePhoto({
+          userId: ctx.user.id,
+          photoBase64: input.photoBase64,
+          mimeType: input.mimeType,
+        });
+        
+        // Mettre à jour le profil avec l'URL de la photo
+        await db.updateUserProfile(ctx.user.id, { photoUrl });
+        
+        // Log de l'action
+        await logActivity({
+          userId: ctx.user.id,
+          userName: ctx.user.name || undefined,
+          userRole: ctx.user.role,
+          action: 'profile_photo_updated',
+          entity: ActivityEntities.USER,
+          entityId: ctx.user.id,
+        });
+        
+        return { photoUrl };
+      }),
   }),
 
   // ============ BILANS ============
@@ -78,6 +125,18 @@ export const appRouter = router({
           statut: 'en_attente',
           phase: 'preliminaire',
         });
+        
+        // Log de l'action
+        await logActivity({
+          userId: ctx.user.id,
+          userName: ctx.user.name || undefined,
+          userRole: ctx.user.role,
+          action: ActivityActions.BILAN_CREATED,
+          entity: ActivityEntities.BILAN,
+          entityId: bilanId || undefined,
+          details: JSON.stringify({ titre: input.titre }),
+        });
+        
         return { bilanId };
       }),
 
@@ -141,6 +200,18 @@ export const appRouter = router({
         }
         
         await db.updateBilan(id, data);
+        
+        // Log de l'action
+        await logActivity({
+          userId: ctx.user.id,
+          userName: ctx.user.name || undefined,
+          userRole: ctx.user.role,
+          action: ActivityActions.BILAN_UPDATED,
+          entity: ActivityEntities.BILAN,
+          entityId: id,
+          details: JSON.stringify(data),
+        });
+        
         return { success: true };
       }),
 
@@ -158,6 +229,17 @@ export const appRouter = router({
         }
         
         await db.deleteBilan(input.id);
+        
+        // Log de l'action
+        await logActivity({
+          userId: ctx.user.id,
+          userName: ctx.user.name || undefined,
+          userRole: ctx.user.role,
+          action: ActivityActions.BILAN_DELETED,
+          entity: ActivityEntities.BILAN,
+          entityId: input.id,
+        });
+        
         return { success: true };
       }),
   }),
@@ -448,6 +530,17 @@ export const appRouter = router({
       }))
       .mutation(async ({ input }) => {
         const id = await db.createSeance(input);
+        
+        // Log de l'action (userId sera ajouté plus tard via ctx)
+        // await logActivity({
+        //   userId: bilan.consultantId,
+        //   userRole: 'consultant',
+        //   action: ActivityActions.SEANCE_SCHEDULED,
+        //   entity: ActivityEntities.SEANCE,
+        //   entityId: id || undefined,
+        //   details: JSON.stringify({ bilanId: input.bilanId, date: input.dateHeure }),
+        // });
+        
         return { id };
       }),
 
@@ -495,7 +588,19 @@ export const appRouter = router({
           destinataireId: input.destinataireId,
           contenu: input.contenu,
         });
-
+        
+        // Log de l'action
+        await logActivity({
+          userId: ctx.user.id,
+          userName: ctx.user.name || undefined,
+          userRole: ctx.user.role,
+          action: ActivityActions.MESSAGE_SENT,
+          entity: ActivityEntities.MESSAGE,
+          entityId: id || undefined,
+          details: JSON.stringify({ destinataireId: input.destinataireId }),
+        });
+        
+        
         // Créer une notification
         await db.createNotification({
           userId: input.destinataireId,
@@ -566,17 +671,25 @@ export const appRouter = router({
           })),
           planAction: 'Plan d\'action à définir',
         });
-
-        // Sauvegarder le document
+        // Sauvegarder dans la base de données
         const docId = await db.createDocument({
           bilanId: input.bilanId,
           type: 'synthese',
           titre: 'Document de synthèse',
-          contenu,
-          genereParIA: true,
+          contenu: contenu,
         });
-
-        return { docId, contenu };
+        
+        // Log de l'action
+        await logActivity({
+          userId: bilan.beneficiaireId,
+          userRole: 'beneficiaire',
+          action: ActivityActions.DOCUMENT_GENERATED,
+          entity: ActivityEntities.DOCUMENT,
+          entityId: docId || undefined,
+          details: JSON.stringify({ bilanId: input.bilanId, type: 'synthese' }),
+        });
+        
+        return { documentId: docId, contenu: contenu };
       }),
 
     genererPDFSynthese: protectedProcedure

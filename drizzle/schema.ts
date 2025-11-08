@@ -12,6 +12,7 @@ export const users = mysqlTable("users", {
   loginMethod: varchar("loginMethod", { length: 64 }),
   role: mysqlEnum("role", ["beneficiaire", "consultant", "admin"]).default("beneficiaire").notNull(),
   phone: varchar("phone", { length: 20 }),
+  photoUrl: varchar("photoUrl", { length: 500 }), // URL de la photo de profil sur S3
   bio: text("bio"),
   specialization: text("specialization"), // Pour consultants
   certifications: text("certifications"), // Pour consultants

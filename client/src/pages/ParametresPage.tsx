@@ -38,6 +38,44 @@ export default function ParametresPage() {
     compactMode: false,
   });
 
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  
+  // Simuler l'upload pour l'instant (l'endpoint sera ajouté plus tard)
+  const handlePhotoUploadMutation = async (photoBase64: string, mimeType: string) => {
+    // TODO: Implémenter l'appel à trpc.user.uploadPhoto.mutate()
+    console.log("Upload photo:", { photoBase64: photoBase64.substring(0, 50) + '...', mimeType });
+    toast.success("Photo de profil mise à jour (simulation)");
+    setUploadingPhoto(false);
+  };
+
+  const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    // Validation de la taille (2MB max)
+    if (file.size > 2 * 1024 * 1024) {
+      toast.error("Fichier trop volumineux. Taille maximale : 2MB");
+      return;
+    }
+
+    // Validation du type
+    const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+    if (!allowedTypes.includes(file.type)) {
+      toast.error("Type de fichier non autorisé. Formats acceptés : JPEG, PNG, GIF, WebP");
+      return;
+    }
+
+    setUploadingPhoto(true);
+
+    // Convertir en base64
+    const reader = new FileReader();
+    reader.onload = async () => {
+      const base64 = (reader.result as string).split(',')[1];
+      await handlePhotoUploadMutation(base64, file.type);
+    };
+    reader.readAsDataURL(file);
+  };
+
   // Mutations tRPC (simulées pour l'instant)
   const updateProfile = {
     mutate: (data: any) => {
@@ -123,9 +161,22 @@ export default function ParametresPage() {
                       {user.name?.[0]?.toUpperCase() || "U"}
                     </div>
                     <div>
-                      <Button type="button" variant="outline" className="flex items-center gap-2">
+                      <input
+                        type="file"
+                        id="photo-upload"
+                        accept="image/jpeg,image/jpg,image/png,image/gif,image/webp"
+                        className="hidden"
+                        onChange={handlePhotoUpload}
+                      />
+                      <Button 
+                        type="button" 
+                        variant="outline" 
+                        className="flex items-center gap-2"
+                        onClick={() => document.getElementById('photo-upload')?.click()}
+                        disabled={uploadingPhoto}
+                      >
                         <Upload className="w-4 h-4" />
-                        Changer la photo
+                        {uploadingPhoto ? 'Upload en cours...' : 'Changer la photo'}
                       </Button>
                       <p className="text-sm text-gray-500 mt-2">JPG, PNG ou GIF. Max 2MB.</p>
                     </div>
