@@ -125,10 +125,29 @@ Si vous voyez cette erreur, la clé n'est pas encore prise en compte :
 Error: Missing API key. Pass it to the constructor `new Resend("re_123")`
 ```
 
-**Limites** :
-- Plan gratuit : 100 emails par jour
-- Plan payant : À partir de 10$/mois pour 3000 emails/mois
-- Taux d'envoi : 10 emails par seconde
+**Test d'envoi d'email** :
+
+1. Connectez-vous en tant que consultant
+2. Planifiez une séance avec un bénéficiaire
+3. Vérifiez que le bénéficiaire reçoit un email de notification
+4. Si aucun email n'est reçu, vérifiez les logs d'erreur dans le dashboard admin
+
+**Dépannage** :
+
+- **Erreur "Missing API key"** : La variable RESEND_API_KEY n'est pas configurée ou mal orthographiée
+- **Erreur "Invalid API key"** : La clé API est incorrecte, vérifiez la valeur
+- **Emails non reçus** : Vérifiez le dossier spam, ou vérifiez que l'email du bénéficiaire est valide
+- **Quota dépassé** : Vous avez atteint la limite de 100 emails/jour (plan gratuit)
+
+**Limites et Tarification** :
+
+| Plan | Prix | Emails/mois | Taux d'envoi |
+|------|------|-------------|-------------|
+| Gratuit | 0€ | 3000 | 10/seconde |
+| Pro | 20€ | 50 000 | 50/seconde |
+| Enterprise | Sur devis | Illimité | 100/seconde |
+
+**Note** : Le plan gratuit est largement suffisant pour démarrer (environ 100 emails/jour).
 
 ### 3. France Travail API (OPTIONNEL)
 

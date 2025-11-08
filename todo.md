@@ -419,3 +419,24 @@
 - [x] Documenter les bonnes pratiques de sécurité
 - [x] Ajouter un checklist de pré-déploiement
 - [x] Documenter le processus de rollback en cas de problème
+
+
+## Améliorations Phase 14
+
+### Script de Test Automatisé
+- [ ] Créer un script de test automatisé avec Vitest
+- [ ] Ajouter des tests d'intégration pour les procédures tRPC
+- [ ] Ajouter des tests end-to-end pour les workflows critiques
+- [ ] Configurer le script dans package.json
+
+### Guide de Vérification Finale
+- [x] Créer un fichier PRE_DEPLOYMENT_CHECKLIST.md
+- [x] Ajouter une checklist de vérification complète
+- [x] Documenter les points de contrôle critiques
+- [x] Ajouter des instructions de rollback d'urgence
+
+### Configuration RESEND_API_KEY
+- [x] Documenter la procédure de configuration dans ENV_SETUP.md
+- [x] Créer un guide visuel pour Settings → Secrets (instructions détaillées)
+- [x] Ajouter des instructions de test d'envoi d'email
+- [x] Documenter le dépannage des problèmes d'email
