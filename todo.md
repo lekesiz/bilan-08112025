@@ -372,3 +372,21 @@
 - [x] Implémenter des filtres par période (semaine, mois, année)
 - [x] Ajouter l'export de rapports personnalisés (JSON)
 - [x] Intégrer les données en temps réel (via tRPC)
+
+
+## Améliorations Phase 12
+
+### Configuration Resend API
+- [x] La clé API Resend est déjà disponible (re_j299ogpf_EEAKZAoLJArch69r5tXmjVPs)
+- [x] Vérifier que RESEND_API_KEY est bien configurée dans les variables d'environnement (déjà demandée via webdev_request_secrets)
+- [ ] Tester l'envoi d'un email de notification (nécessite configuration manuelle)
+
+### Guide API France Travail
+- [x] Vérifier que le guide FRANCE_TRAVAIL_SETUP.md est complet (249 lignes)
+- [x] Ajouter des exemples de code pour tester la connexion (inclus)
+- [x] Documenter les cas d'erreur courants (section Dépannage complète)
+
+### Lien Analytics dans AdminDashboard
+- [x] Ajouter un bouton "Analytics" dans AdminDashboard
+- [x] Créer une navigation claire vers /analytics
+- [ ] Tester la navigation entre les pages

@@ -188,6 +188,12 @@ export default function AdminDashboard() {
               <p className="text-sm text-muted-foreground">Espace Administrateur</p>
             </div>
             <div className="flex items-center gap-4">
+              <Link href="/analytics">
+                <Button variant="outline" size="sm" className="gap-2">
+                  <BarChart3 className="h-4 w-4" />
+                  Analytics
+                </Button>
+              </Link>
               <span className="text-sm font-medium">{user.name}</span>
               <Link href="/">
                 <Button variant="outline" size="sm">Accueil</Button>
