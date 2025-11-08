@@ -334,3 +334,43 @@ Pour toute question ou problème :
 2. Vérifiez le fichier `todo.md` pour l'état d'avancement des fonctionnalités
 3. Consultez `FRANCE_TRAVAIL_SETUP.md` pour l'intégration API France Travail
 4. Contactez l'équipe de support Manus via [help.manus.im](https://help.manus.im)
+
+
+---
+
+## 🔒 Sécurité et Performance
+
+### Rate Limiting
+
+La plateforme implémente un système de rate limiting complet pour protéger contre les abus. Six limiteurs différents sont configurés selon les types d'opérations (API générale, authentification, analyses IA, uploads, génération de documents, exports). Chaque limiteur retourne des headers standards (`RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset`) pour informer les clients.
+
+Documentation complète : `RATE_LIMITING_GUIDE.md`
+
+### Security Headers
+
+Tous les headers de sécurité HTTP sont configurés via Helmet.js pour protéger contre les vulnérabilités web courantes. La configuration inclut Content-Security-Policy, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy et Permissions-Policy. Des configurations différentes sont appliquées en développement et en production.
+
+Documentation complète : `SECURITY_HEADERS_GUIDE.md`
+
+### Stratégie de Backup
+
+Une stratégie de sauvegarde complète est documentée avec des sauvegardes quotidiennes, hebdomadaires et mensuelles. Le script de backup manuel permet d'effectuer des sauvegardes à la demande avec compression, checksum et upload vers S3. La procédure de restauration est entièrement documentée avec des tests réguliers recommandés.
+
+Documentation complète : `DATABASE_BACKUP_STRATEGY.md`
+
+### Accessibilité (RGAA)
+
+La plateforme vise une conformité RGAA 4.1 niveau AA avec un taux actuel de 65%. Une checklist détaillée de 98 critères identifie les points conformes, partiels et non conformes. Un plan d'action prioritaire est fourni pour atteindre une conformité complète.
+
+Documentation complète : `RGAA_ACCESSIBILITY_CHECKLIST.md`
+
+---
+
+## 📐 Documentation Technique
+
+### Diagrammes d'Architecture
+
+Des diagrammes Mermaid complets illustrent l'architecture du système, incluant le flux de données, le schéma de base de données, l'authentification, la messagerie temps réel, l'analyse IA, la génération de documents, le cycle de vie des bilans, les rôles et permissions, et l'architecture de déploiement.
+
+Documentation complète : `ARCHITECTURE_DIAGRAMS.md`
+

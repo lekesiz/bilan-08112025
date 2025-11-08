@@ -8,6 +8,8 @@ import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
 import { setupSocketIO } from "../socket";
+import { generalLimiter } from "./rateLimiter";
+import { configureSecurityHeaders, configureDevSecurityHeaders } from "./securityHeaders";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -34,9 +36,19 @@ async function startServer() {
   
   // Configuration Socket.io pour la messagerie temps réel
   setupSocketIO(server);
+  
+  // Configuration des security headers
+  if (process.env.NODE_ENV === "production") {
+    configureSecurityHeaders(app);
+  } else {
+    configureDevSecurityHeaders(app);
+  }
   // Configure body parser with larger size limit for file uploads
   app.use(express.json({ limit: "50mb" }));
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
+  
+  // Apply rate limiting to all API routes
+  app.use("/api", generalLimiter);
   // OAuth callback under /api/oauth/callback
   registerOAuthRoutes(app);
   // tRPC API

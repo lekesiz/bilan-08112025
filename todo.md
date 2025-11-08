@@ -440,3 +440,41 @@
 - [x] Créer un guide visuel pour Settings → Secrets (instructions détaillées)
 - [x] Ajouter des instructions de test d'envoi d'email
 - [x] Documenter le dépannage des problèmes d'email
+
+
+## Améliorations Phase 15 - Optimisations Finales
+
+### Diagrammes d'Architecture Visuels
+- [x] Créer le diagramme d'architecture globale (Mermaid)
+- [x] Créer le diagramme de flux de données (Mermaid)
+- [x] Créer le diagramme de base de données (Mermaid)
+- [x] Créer le diagramme d'authentification (Mermaid)
+- [x] Intégrer les diagrammes dans la documentation
+
+### Checklist RGAA Détaillée
+- [x] Créer la checklist RGAA complète
+- [x] Documenter les critères d'accessibilité implémentés
+- [x] Identifier les points d'amélioration accessibilité
+- [x] Ajouter les recommandations WCAG 2.1
+
+### Rate Limiting API
+- [x] Implémenter le middleware de rate limiting
+- [x] Configurer les limites par endpoint
+- [x] Ajouter les headers de rate limit
+- [x] Documenter la politique de rate limiting
+- [x] Gérer les erreurs 429 (Too Many Requests)
+
+### Stratégie de Backup Base de Données
+- [x] Documenter la stratégie de backup automatique
+- [x] Créer le script de backup manuel
+- [x] Documenter la procédure de restauration
+- [x] Ajouter les recommandations de fréquence
+- [x] Documenter le stockage des backups
+
+### Security Headers en Production
+- [x] Configurer les headers de sécurité (Helmet.js)
+- [x] Ajouter Content-Security-Policy
+- [x] Ajouter X-Frame-Options
+- [x] Ajouter X-Content-Type-Options
+- [x] Ajouter Strict-Transport-Security
+- [x] Documenter la configuration de sécurité
