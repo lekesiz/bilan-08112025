@@ -390,3 +390,32 @@
 - [x] Ajouter un bouton "Analytics" dans AdminDashboard
 - [x] Créer une navigation claire vers /analytics
 - [ ] Tester la navigation entre les pages
+
+
+## Améliorations Phase 13
+
+### Vérification et Documentation des Variables d'Environnement
+- [x] Créer un fichier ENV_SETUP.md listant toutes les variables requises
+- [x] Documenter les variables système (DATABASE_URL, JWT_SECRET, etc.)
+- [x] Documenter les variables API (GEMINI_API_KEY, RESEND_API_KEY, FRANCE_TRAVAIL_*)
+- [x] Ajouter des instructions de configuration pour chaque variable
+- [x] Créer un checklist de vérification
+
+### Guide de Test Complet du Workflow
+- [x] Créer un fichier TESTING_GUIDE.md
+- [x] Documenter le test de création de bilan
+- [x] Documenter le test d'ajout de compétences
+- [x] Documenter le test d'analyse IA avec Gemini
+- [x] Documenter le test de planification de séances
+- [x] Documenter le test de la messagerie temps réel
+- [x] Documenter le test de génération de documents PDF
+- [x] Ajouter des captures d'écran pour chaque étape (descriptions détaillées)
+
+### Guide de Déploiement en Production
+- [x] Créer un fichier DEPLOYMENT_GUIDE.md
+- [x] Documenter les prérequis de déploiement
+- [x] Documenter la configuration du domaine personnalisé
+- [x] Documenter la configuration SSL/HTTPS
+- [x] Documenter les bonnes pratiques de sécurité
+- [x] Ajouter un checklist de pré-déploiement
+- [x] Documenter le processus de rollback en cas de problème
