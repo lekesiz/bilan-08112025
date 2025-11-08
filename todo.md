@@ -287,3 +287,31 @@
 - [x] Implémenter la recherche par nom, email, titre de bilan
 - [ ] Ajouter la pagination pour les longues listes (à implémenter si nécessaire)
 - [ ] Sauvegarder les préférences de filtrage dans localStorage (à implémenter si nécessaire)
+
+
+## Améliorations Phase 9
+
+### Intégration BilanFilters dans les dashboards
+- [ ] Intégrer BilanFilters dans BeneficiaireDashboard avec gestion d'état
+- [ ] Intégrer BilanFilters dans ConsultantDashboard avec gestion d'état
+- [ ] Intégrer BilanFilters dans AdminDashboard avec gestion d'état
+- [ ] Implémenter la logique de filtrage des bilans
+- [ ] Tester les filtres sur toutes les pages
+
+### Composant de Pagination
+- [x] Créer le composant Pagination réutilisable
+- [x] Ajouter la navigation par pages (précédent/suivant)
+- [x] Ajouter la sélection du nombre d'éléments par page
+- [ ] Intégrer la pagination dans AdminDashboard
+- [ ] Intégrer la pagination dans ConsultantDashboard
+- [ ] Tester la pagination avec de grandes listes
+
+### README Complet
+- [x] Créer le fichier README.md
+- [x] Ajouter la présentation du projet
+- [x] Documenter l'architecture technique
+- [x] Ajouter le guide d'installation
+- [x] Documenter les variables d'environnement
+- [x] Ajouter les instructions pour le script de seed
+- [x] Ajouter les captures d'écran (structure documentée)
+- [x] Documenter les fonctionnalités principales
