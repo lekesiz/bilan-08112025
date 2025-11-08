@@ -105,3 +105,25 @@ temp/
 *.db
 *.sqlite
 *.sqlite3
+
+# Backups
+backups/
+*.sql
+*.sql.gz
+*.sql.gz.sha256
+
+# Screenshots
+screenshots/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# Drizzle
+drizzle/migrations/
