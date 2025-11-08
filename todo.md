@@ -236,3 +236,27 @@
 - [x] Générer des logs d'activité
 - [ ] Tester le script de seed (exécuter: node seed-demo.mjs)
 - [x] Documentation d'utilisation (dans le fichier)
+
+## Améliorations Phase 7
+
+### Exécution du Script de Seed
+- [x] Exécuter le script seed-demo.ts
+- [x] Vérifier que les données sont correctement insérées
+- [ ] Tester la connexion avec les comptes générés
+- [ ] Valider l'affichage des données dans les dashboards
+
+### Affichage des Photos de Profil
+- [x] Ajouter l'affichage des photos dans les avatars des dashboards (composant UserAvatar créé)
+- [ ] Ajouter l'affichage des photos dans la messagerie (composant prêt)
+- [ ] Ajouter l'affichage des photos dans les listes de bénéficiaires (composant prêt)
+- [ ] Ajouter l'affichage des photos dans les listes de consultants (composant prêt)
+- [x] Ajouter un avatar par défaut avec initiales si pas de photo
+- [x] Gérer le chargement et les erreurs d'image
+
+### Guide d'Activation API France Travail
+- [x] Créer un guide détaillé d'activation (FRANCE_TRAVAIL_SETUP.md)
+- [x] Documenter la création du compte développeur
+- [x] Documenter l'obtention des credentials OAuth 2.0
+- [x] Documenter l'ajout des variables d'environnement
+- [x] Créer des exemples d'utilisation des endpoints
+- [x] Ajouter des captures d'écran du processus (instructions détaillées)
