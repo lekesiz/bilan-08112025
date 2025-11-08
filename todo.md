@@ -315,3 +315,34 @@
 - [x] Ajouter les instructions pour le script de seed
 - [x] Ajouter les captures d'écran (structure documentée)
 - [x] Documenter les fonctionnalités principales
+
+
+## Améliorations Phase 10
+
+### Intégration Pagination et BilanFilters
+- [ ] Intégrer Pagination et BilanFilters dans AdminDashboard
+- [ ] Intégrer Pagination et BilanFilters dans ConsultantDashboard
+- [ ] Ajouter la gestion d'état pour les filtres (useState)
+- [ ] Implémenter la logique de filtrage côté client
+- [ ] Implémenter la logique de pagination côté client
+- [ ] Tester le filtrage et la pagination ensemble
+
+### Guide Utilisateur
+- [x] Créer le fichier USER_GUIDE.md
+- [x] Documenter l'utilisation pour les bénéficiaires
+- [x] Documenter l'utilisation pour les consultants
+- [x] Documenter l'utilisation pour les administrateurs
+- [x] Ajouter des captures d'écran pour chaque fonctionnalité (descriptions détaillées)
+- [x] Documenter la création de bilans
+- [x] Documenter l'utilisation de la messagerie
+- [x] Documenter la génération de documents
+
+### Tests Automatisés
+- [x] Configurer Vitest pour les tests
+- [x] Créer des tests unitaires pour analyserCompetences()
+- [x] Créer des tests unitaires pour recommanderMetiers()
+- [x] Créer des tests unitaires pour genererSynthese()
+- [x] Créer des tests unitaires pour logActivity()
+- [ ] Créer des tests d'intégration pour les procédures tRPC (à implémenter si nécessaire)
+- [ ] Tester la génération de PDF (à implémenter si nécessaire)
+- [x] Ajouter un script npm pour exécuter les tests (pnpm test, pnpm test:watch, pnpm test:ui)
