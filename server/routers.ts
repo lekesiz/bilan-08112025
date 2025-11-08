@@ -10,7 +10,8 @@ import * as pdfGen from "./pdfGenerator";
 import { storagePut } from "./storage";
 import { franceTravailAPI } from "./franceTravailApi";
 import * as excelExporter from "./excelExporter";
-import { getActivityLogs, getActivityStats, logActivity, ActivityActions, ActivityEntities } from "./activityLogger";
+import { getActivityLogs, getActivityStats, logActivity, ActivityActions, ActivityEntities } from './activityLogger';
+import { notifierNouveauMessage, notifierSeancePlanifiee, notifierDocumentGenere } from './emailService';
 
 // Middleware pour vérifier le rôle
 const consultantProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -528,18 +529,39 @@ export const appRouter = router({
         type: z.enum(['entretien_preliminaire', 'seance_investigation', 'seance_conclusion', 'suivi']),
         notes: z.string().optional(),
       }))
-      .mutation(async ({ input }) => {
+      .mutation(async ({ ctx, input }) => {
         const id = await db.createSeance(input);
         
-        // Log de l'action (userId sera ajouté plus tard via ctx)
-        // await logActivity({
-        //   userId: bilan.consultantId,
-        //   userRole: 'consultant',
-        //   action: ActivityActions.SEANCE_SCHEDULED,
-        //   entity: ActivityEntities.SEANCE,
-        //   entityId: id || undefined,
-        //   details: JSON.stringify({ bilanId: input.bilanId, date: input.dateHeure }),
-        // });
+        // Récupérer les informations du bilan et du bénéficiaire pour la notification
+        const bilan = await db.getBilanById(input.bilanId);
+        if (bilan) {
+          const beneficiaire = await db.getUserById(bilan.beneficiaireId);
+          const consultant = bilan.consultantId ? await db.getUserById(bilan.consultantId) : null;
+          
+          // Envoyer la notification email au bénéficiaire
+          if (beneficiaire?.email) {
+            await notifierSeancePlanifiee({
+              beneficiaireEmail: beneficiaire.email,
+              beneficiaireNom: beneficiaire.name || 'Bénéficiaire',
+              consultantNom: consultant?.name || 'Consultant',
+              dateSeance: input.dateHeure,
+              duree: input.duree || 60,
+              notes: input.notes,
+              urlSeance: `${process.env.VITE_OAUTH_PORTAL_URL || 'https://app.bilancompetence.ai'}/bilans/${input.bilanId}`,
+            });
+          }
+        }
+        
+        // Log de l'action
+        await logActivity({
+          userId: ctx.user.id,
+          userName: ctx.user.name || undefined,
+          userRole: ctx.user.role,
+          action: ActivityActions.SEANCE_SCHEDULED,
+          entity: ActivityEntities.SEANCE,
+          entityId: id || undefined,
+          details: JSON.stringify({ bilanId: input.bilanId, date: input.dateHeure }),
+        });
         
         return { id };
       }),
@@ -588,6 +610,22 @@ export const appRouter = router({
           destinataireId: input.destinataireId,
           contenu: input.contenu,
         });
+        
+        // Récupérer les informations du destinataire et du bilan pour la notification
+        const destinataire = await db.getUserById(input.destinataireId);
+        const bilan = await db.getBilanById(input.bilanId);
+        
+        // Envoyer la notification email
+        if (destinataire?.email) {
+          await notifierNouveauMessage({
+            destinataireEmail: destinataire.email,
+            destinataireNom: destinataire.name || 'Utilisateur',
+            expediteurNom: ctx.user.name || 'Utilisateur',
+            contenuMessage: input.contenu.substring(0, 200) + (input.contenu.length > 200 ? '...' : ''),
+            bilanTitre: bilan?.titre,
+            urlMessage: `${process.env.VITE_OAUTH_PORTAL_URL || 'https://app.bilancompetence.ai'}/bilans/${input.bilanId}`,
+          });
+        }
         
         // Log de l'action
         await logActivity({

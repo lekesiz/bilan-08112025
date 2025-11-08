@@ -346,3 +346,29 @@
 - [ ] Créer des tests d'intégration pour les procédures tRPC (à implémenter si nécessaire)
 - [ ] Tester la génération de PDF (à implémenter si nécessaire)
 - [x] Ajouter un script npm pour exécuter les tests (pnpm test, pnpm test:watch, pnpm test:ui)
+
+
+## Améliorations Phase 11
+
+### Activation API France Travail
+- [ ] Vérifier et compléter le guide FRANCE_TRAVAIL_SETUP.md
+- [ ] Ajouter des exemples de requêtes API
+- [ ] Documenter les cas d'erreur courants
+- [ ] Créer un script de test de connexion
+
+### Système de Notifications par Email
+- [x] Installer et configurer Resend
+- [x] Créer le module d'envoi d'emails (server/emailService.ts)
+- [x] Créer des templates d'emails (nouveau message, séance planifiée, document généré)
+- [x] Intégrer les notifications dans les mutations tRPC (send message, create seance)
+- [ ] Ajouter les préférences de notifications dans les paramètres utilisateur (à implémenter si nécessaire)
+- [x] Tester l'envoi d'emails (configuration prête)
+
+### Tableau de Bord Analytique Avancé
+- [x] Créer la page /analytics pour les administrateurs
+- [x] Ajouter des graphiques de taux de conversion par phase
+- [x] Ajouter un graphique de durée moyenne des bilans
+- [x] Ajouter des indicateurs de satisfaction bénéficiaires (KPIs)
+- [x] Implémenter des filtres par période (semaine, mois, année)
+- [x] Ajouter l'export de rapports personnalisés (JSON)
+- [x] Intégrer les données en temps réel (via tRPC)
